@@ -153,7 +153,7 @@ actor AntigravityProvider: UsageProvider {
             if let credentials,
                let windows = try? await quota(token: credentials.accessToken,
                                               project: credentials.projectId,
-                                              isACP: credentials.sourceName == "Antigravity (ACP)"),
+                                              isACP: true),
                !windows.isEmpty {
                 return officialSnapshot(windows)
             }
